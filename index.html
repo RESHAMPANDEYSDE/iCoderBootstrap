@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>iCoder - heaven for programmer</title>
+    <style>
+        /* Half page height for images */
+        .carousel-img {
+            height: 50vh;
+            /* 50% of viewport height */
+            object-fit: cover;
+            /* cover space without stretching */
+        }
+
+        /* Semi-transparent background for captions */
+        .caption-bg {
+            background: rgba(0, 0, 0, 0.5);
+            /* Black with 50% opacity */
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .caption-bg h5,
+        .caption-bg p {
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">iCoder</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Topics</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Technology</a></li>
+            <li><a class="dropdown-item" href="#">Web Development</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Support</a></li>
+            <li><a class="dropdown-item" href="#">Write for us</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/contact.html">Contact Us</a></li>
+      </ul>
+
+      <!-- Search -->
+      <form class="d-flex me-2" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+        
+      </form>
+
+      <!-- Login/Register -->
+      <!-- Login/Register -->
+<div class="d-flex">
+  <!-- Login button opens login modal -->
+  <button type="button" class="btn btn-outline-danger me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+    Login
+  </button>
+
+  <!-- Register button opens register modal -->
+  <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#registerModal">
+    Register
+  </button>
+</div>
+
+    </div>
+  </div>
+</nav>
+
+
+<!-- Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="lOGIN TO iCoder" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="loginModalLabel">Login to iCoder</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" id="loginPassword" class="form-control" aria-describedby="passwordHelpBlock" required>
+            <div id="passwordHelpBlock" class="form-text">
+              Your password must be 8–20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.
+            </div>
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit" class="btn btn-primary w-100">Submit</button>
+        </form>
+      </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="registerModalLabel">Get an iCoder Account</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+  <form>
+    <!-- Name -->
+    <div class="mb-3">
+      <label for="registerName" class="form-label">Full Name</label>
+      <input type="text" class="form-control" id="registerName" placeholder="Enter your name" required>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="registerEmail" class="form-label">Email address</label>
+      <input type="email" class="form-control" id="registerEmail" placeholder="name@example.com" required>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label for="registerPassword" class="form-label">Password</label>
+      <input type="password" id="registerPassword" class="form-control" aria-describedby="registerPasswordHelpBlock" required>
+      <div id="registerPasswordHelpBlock" class="form-text">
+        Must be 8–20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="mb-3">
+      <label for="registerConfirmPassword" class="form-label">Confirm Password</label>
+      <input type="password" id="registerConfirmPassword" class="form-control" required>
+    </div>
+
+    <!-- Submit button -->
+    <button type="submit" class="btn btn-success w-100">Register</button>
+  </form>
+</div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Carousel -->
+
+    <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel"
+        data-bs-interval="3000">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                aria-current="true"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+                    class="d-block w-100 carousel-img" alt="Water">
+                <div class="carousel-caption d-none d-md-block caption-bg">
+                    <h2>Wanderlust</h2>
+                    <p>enjoy.</p>
+                    <button class="btn btn-danger">Learn More</button>
+                    <button class="btn btn-primary">Explore</button>
+                    <button class="btn btn-success">Book Now</button>
+
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+                    class="d-block w-100 carousel-img" alt="Mountain">
+                <div class="carousel-caption d-none d-md-block caption-bg">
+                    <h2>Welcome to the Mountains</h2>
+                    <p>Touch the sky with nature’s beauty.</p>
+                    <button class="btn btn-danger">Learn More</button>
+                    <button class="btn btn-primary">Explore</button>
+                    <button class="btn btn-success">Book Now</button>
+
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98"
+                    class="d-block w-100 carousel-img" alt="Beach">
+                <div class="carousel-caption d-none d-md-block caption-bg">
+                    <h2>Welcome to the beach</h2>
+                    <p>nature’s beauty.</p>
+                    <button class="btn btn-danger">Learn More</button>
+                    <button class="btn btn-primary">Explore</button>
+                    <button class="btn btn-success">Book Now</button>
+
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="container my-4 ">
+        <div class="row mb-2">
+            <div class="col-md-6">
+                <div
+                    class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                    <div class="col p-4 d-flex flex-column position-static"> <strong
+                            class="d-inline-block mb-2 text-primary-emphasis">World</strong>
+                        <h3 class="mb-0">Fresh fruit around the globe</h3>
+                        <div class="mb-1 text-body-secondary">Nov 12</div>
+                        <p class="card-text mb-auto">Hi Folks</p> <a href="#"
+                            class="icon-link gap-1 icon-link-hover stretched-link">
+                            Continue reading
+                            <svg class="bi" aria-hidden="true">
+                                <use xlink:href="#chevron-right"></use>
+                            </svg> </a>
+                    </div>
+                    <div class="col-auto d-none d-lg-block">
+                        <img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d?w=200&h=250&fit=crop"
+                            alt="Taj Mahal, India" width="200" height="250">
+
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div
+                    class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                    <div class="col p-4 d-flex flex-column position-static"> <strong
+                            class="d-inline-block mb-2 text-primary-emphasis">World</strong>
+                        <h3 class="mb-0">Fresh fruit around the globe</h3>
+                        <div class="mb-1 text-body-secondary">Nov 12</div>
+                        <p class="card-text mb-auto">Hi Folks</p> <a href="#"
+                            class="icon-link gap-1 icon-link-hover stretched-link">
+                            Continue reading
+                            <svg class="bi" aria-hidden="true">
+                                <use xlink:href="#chevron-right"></use>
+                            </svg> </a>
+                    </div>
+                    <div class="col-auto d-none d-lg-block">
+                        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=200&h=250&fit=crop"
+                            alt="Venice, Italy" width="200" height="250">
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div
+                    class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                    <div class="col p-4 d-flex flex-column position-static"> <strong
+                            class="d-inline-block mb-2 text-primary-emphasis">World</strong>
+                        <h3 class="mb-0">Fresh fruit around the globe</h3>
+                        <div class="mb-1 text-body-secondary">Nov 12</div>
+                        <p class="card-text mb-auto">Hi Folks</p> <a href="#"
+                            class="icon-link gap-1 icon-link-hover stretched-link">
+                            Continue reading
+                            <svg class="bi" aria-hidden="true">
+                                <use xlink:href="#chevron-right"></use>
+                            </svg> </a>
+                    </div>
+                    <div class="col-auto d-none d-lg-block">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200&h=250&fit=crop"
+                            alt="Santorini, Greece" width="200" height="250">
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div
+                    class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                    <div class="col p-4 d-flex flex-column position-static"> <strong
+                            class="d-inline-block mb-2 text-primary-emphasis">World</strong>
+                        <h3 class="mb-0">Fresh fruit around the globe</h3>
+                        <div class="mb-1 text-body-secondary">Nov 12</div>
+                        <p class="card-text mb-auto">Hi Folks</p> <a href="#"
+                            class="icon-link gap-1 icon-link-hover stretched-link">
+                            Continue reading
+                            <svg class="bi" aria-hidden="true">
+                                <use xlink:href="#chevron-right"></use>
+                            </svg> </a>
+                    </div>
+                    <div class="col-auto d-none d-lg-block">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=200&h=250&fit=crop"
+                            alt="Paris - Eiffel Tower" class="bd-placeholder-img" width="200" height="250">
+
+
+                    </div>
+                </div>
+            </div>
+<footer class="container"> <p class="float-end"><a href="#">Back to top</a></p> <p>© 2025-2026 Company, Inc. · <a href="#">Privacy</a> · <a href="#">Terms</a></p> </footer>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+                crossorigin="anonymous"></script>
+</body>
+
+</html>
